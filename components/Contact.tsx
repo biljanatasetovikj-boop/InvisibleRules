@@ -17,6 +17,54 @@ export default function Contact() {
     })();
   }, []);
 
+  // A plain #lets-talk link lands wherever the page happens to be laid out at
+  // that instant, and the page keeps growing while images, fonts and the
+  // calendar load, so the browser ends up short of the target. Re-aim at the
+  // calendar until the layout settles, and stop the moment the visitor scrolls.
+  useEffect(() => {
+    const timers: number[] = [];
+    let stopped = false;
+
+    const aim = () => {
+      if (stopped) return;
+      const el = document.getElementById("calendar");
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top, behavior: "instant" });
+    };
+
+    const run = () => {
+      if (window.location.hash !== "#lets-talk") return;
+      stopped = false;
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      [0, 250, 600, 1200, 2200, 3500].forEach((ms) =>
+        timers.push(window.setTimeout(aim, ms))
+      );
+    };
+
+    const stop = () => {
+      stopped = true;
+    };
+
+    run();
+    window.addEventListener("load", aim);
+    window.addEventListener("hashchange", run);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+
+    return () => {
+      stop();
+      timers.forEach(clearTimeout);
+      window.removeEventListener("load", aim);
+      window.removeEventListener("hashchange", run);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, []);
+
   return (
     <section id="lets-talk" className="bg-white py-20 md:py-[130px]">
       <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
@@ -36,7 +84,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-20 items-start">
           <FadeIn delay={0.1}>
-            <div className="min-h-[620px]">
+            <div id="calendar" className="min-h-[620px]">
               <Cal
                 calLink={CAL_LINK}
                 style={{ width: "100%", height: "100%", overflow: "scroll" }}
