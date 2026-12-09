@@ -10,10 +10,6 @@ export const metadata: Metadata = {
 
 const sections = [
   {
-    title: "Contact form (“Let’s talk”)",
-    body: "When you send a message through the contact form on the home page, your name, email address and message are sent directly from your browser to biljanatasetovikj@gmail.com, using a third-party service called formsubmit.co. This is used only to read and reply to your message.",
-  },
-  {
     title: "Newsletter sign-up",
     body: "The newsletter form is provided directly by Beehiiv, the platform the newsletter runs on. The email address you enter is submitted straight to Beehiiv’s own servers and is handled under Beehiiv’s own privacy policy — it does not pass through Invisible Rules’ own systems or inbox.",
   },
@@ -34,7 +30,7 @@ const sections = [
     body: "The course registration form collects your first name and email address. The webinar registration form collects your first name, email address, the webinar date you choose and which description fits you best. In both cases this information is sent to biljanatasetovikj@gmail.com, using formsubmit.co, and formsubmit.co sends you one automatic confirmation email. It is used to send you details about the course, or the webinar link, reminders and the zine that follows the session, and news about the webinar and the course. You can ask to be removed at any time using the form at the bottom of this page.",
   },
   {
-    title: "Booking a call (/learn-the-rules)",
+    title: "Booking a call (“Let’s talk” on the home page, and /learn-the-rules)",
     body: "The scheduling calendar used to book a call is provided directly by Cal.com. When you book a time, your name, email address and chosen time are handled by Cal.com under its own privacy policy and are not separately stored by Invisible Rules.",
   },
 ];
@@ -47,7 +43,7 @@ export default function PrivacyPage() {
         <section className="py-28 border-t-2 border-[#1a1a1a]">
           <div className="max-w-[720px] mx-auto px-6 lg:px-12">
             <div className="mb-10 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-[#707070]">
-              Last updated 12 November 2026
+              Last updated 9 December 2026
             </div>
             <h1 className="font-serif font-black text-[#1a1a1a] text-[clamp(38px,6vw,64px)] tracking-[-0.025em] leading-none mb-10">
               Privacy policy.
@@ -102,7 +98,7 @@ export default function PrivacyPage() {
                 <ul className="font-body text-[16px] text-[#3a3a3a] leading-[1.7] space-y-3 list-none">
                   <li>
                     <strong className="font-bold text-[#1a1a1a]">
-                      Messages sent through the contact form:
+                      Emails you send me directly:
                     </strong>{" "}
                     kept for up to two years after our last contact, so that
                     a conversation can be picked up again where it stopped.
