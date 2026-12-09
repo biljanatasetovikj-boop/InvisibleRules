@@ -1,59 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
+import Cal, { getCalApi } from "@calcom/embed-react";
 import FadeIn from "./FadeIn";
+import { CAL_LINK } from "@/lib/cohort-data";
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-  const doneRef = useRef<HTMLDivElement>(null);
-
-  // The form is replaced by the thank-you; move focus there so it is read out.
   useEffect(() => {
-    if (submitted) doneRef.current?.focus();
-  }, [submitted]);
-
-  async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    setError(false);
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    try {
-      // Post straight to formsubmit from the browser. Routing through our own
-      // server gets blocked — formsubmit refuses requests from datacenter IPs.
-      const res = await fetch(
-        "https://formsubmit.co/ajax/biljanatasetovikj@gmail.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: data.get("name"),
-            email: data.get("email"),
-            message: data.get("message"),
-            _subject: "Conversation request - Invisible Rules",
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
-      if (res.ok) {
-        setSubmitted(true);
-        setLoading(false);
-        return;
-      }
-      setError(true);
-      setLoading(false);
-    } catch {
-      setError(true);
-      setLoading(false);
-    }
-  }
+    (async function () {
+      const cal = await getCalApi();
+      cal("ui", {
+        theme: "light",
+        styles: { branding: { brandColor: "#d4302a" } },
+        hideEventTypeDetails: false,
+      });
+    })();
+  }, []);
 
   return (
     <section id="lets-talk" className="bg-white py-20 md:py-[130px]">
@@ -74,108 +36,13 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-20 items-start">
           <FadeIn delay={0.1}>
-            {submitted ? (
-              <motion.div
-                ref={doneRef}
-                tabIndex={-1}
-                role="status"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="border-t-4 border-[#d4302a] pt-6"
-              >
-                <p className="font-serif italic text-[#1a1a1a] text-[clamp(24px,3vw,34px)] leading-[1.2] mb-4">
-                  Got it. Thank you.
-                </p>
-                <p className="font-body text-[#3a3a3a] text-[17px] leading-[1.65]">
-                  I read every message personally and will reply within a few
-                  days.
-                </p>
-              </motion.div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-7"
-                suppressHydrationWarning
-              >
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block font-sans text-[12px] font-bold uppercase tracking-[0.22em] text-[#1a1a1a] mb-2"
-                  >
-                    Your name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    className="w-full bg-transparent border-0 border-b-2 border-[#1a1a1a] py-3 font-body text-[18px] text-[#1a1a1a] focus:border-[#d4302a] transition-colors"
-                    suppressHydrationWarning
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block font-sans text-[12px] font-bold uppercase tracking-[0.22em] text-[#1a1a1a] mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    className="w-full bg-transparent border-0 border-b-2 border-[#1a1a1a] py-3 font-body text-[18px] text-[#1a1a1a] focus:border-[#d4302a] transition-colors"
-                    suppressHydrationWarning
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-sans text-[12px] font-bold uppercase tracking-[0.22em] text-[#1a1a1a] mb-2"
-                  >
-                    What would you like to discuss?
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    required
-                    className="w-full bg-transparent border-0 border-b-2 border-[#1a1a1a] py-3 font-body text-[17px] text-[#1a1a1a] leading-[1.65] focus:border-[#d4302a] transition-colors placeholder:text-[#707070] resize-none"
-                    placeholder="A sentence or two is enough."
-                  />
-                </div>
-                {error && (
-                  <p role="alert" className="font-body italic text-[15px] text-[#d4302a]">
-                    Something went wrong. Please try again, or email me
-                    directly at biljanatasetovikj@gmail.com.
-                  </p>
-                )}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="inline-block bg-[#1a1a1a] text-white px-9 py-4 font-sans text-[13px] font-bold uppercase tracking-[0.18em] hover:bg-[#d4302a] transition-colors disabled:opacity-60 cursor-pointer"
-                    suppressHydrationWarning
-                  >
-                    {loading ? "Sending…" : "Send request →"}
-                  </button>
-                  <p className="font-body text-[14px] text-[#707070] mt-4">
-                    By sending this, you agree to the{" "}
-                    <a
-                      href="/privacy"
-                      className="underline decoration-[#e0ddd5] decoration-1 underline-offset-4 hover:decoration-[#d4302a] transition-colors"
-                    >
-                      privacy policy
-                    </a>
-                    .
-                  </p>
-                </div>
-              </form>
-            )}
+            <div className="min-h-[620px]">
+              <Cal
+                calLink={CAL_LINK}
+                style={{ width: "100%", height: "100%", overflow: "scroll" }}
+                config={{ layout: "month_view" }}
+              />
+            </div>
           </FadeIn>
 
           <FadeIn delay={0.2}>
