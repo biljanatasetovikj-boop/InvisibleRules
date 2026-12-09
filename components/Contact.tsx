@@ -5,7 +5,7 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 import FadeIn from "./FadeIn";
 import { CAL_LINK } from "@/lib/cohort-data";
 
-export default function Contact() {
+export default function Contact({ standalone = false }: { standalone?: boolean }) {
   useEffect(() => {
     (async function () {
       const cal = await getCalApi();
@@ -66,7 +66,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="lets-talk" className="bg-white py-20 md:py-[130px]">
+    <section id="lets-talk" className={standalone ? "bg-white pt-12 pb-20 md:pt-[56px] md:pb-[130px]" : "bg-white py-20 md:py-[130px]"}>
       <div className="max-w-[1240px] mx-auto px-6 lg:px-12">
         <FadeIn>
           <h2 className="font-serif font-black text-[#1a1a1a] text-[clamp(42px,6vw,82px)] tracking-[-0.025em] leading-none mb-7">
