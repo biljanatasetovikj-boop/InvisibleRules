@@ -14,6 +14,10 @@ const cards = [
   <>
     No one ever taught you this was a skill. You assumed that good work would be noticed.
   </>,
+  <>
+    You are an expat or digital nomad living in Macedonia, and the local culture
+    still doesn&apos;t add up. We work through it one to one.
+  </>,
 ];
 
 export default function WhoIHelp() {
@@ -28,7 +32,7 @@ export default function WhoIHelp() {
             This is for you if:
           </h2>
         </FadeIn>
-        <div className="grid grid-cols-1 md:grid-cols-3 border-[3px] border-[#1a1a1a] divide-y-[3px] md:divide-y-0 md:divide-x-[3px] divide-[#fafaf7]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[3px] bg-[#fafaf7] border-[3px] border-[#1a1a1a]">
           {cards.map((card, i) => (
             <FadeIn key={i} delay={i * 0.08} className="h-full">
               <div className="bg-[#1a1a1a] h-full px-7 py-10 md:px-9 md:py-14 lg:px-10 lg:py-16">

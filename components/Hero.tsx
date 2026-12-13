@@ -37,8 +37,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.15, ease }}
             className="font-body text-[clamp(19px,2vw,24px)] text-[#1a1a1a] leading-[1.5] mb-10 max-w-[600px]"
           >
-            Your work is good. The culture around you just reads it
-            differently. I help you close that gap.
+            Every culture has rules nobody tells you. I help you read them.
           </motion.p>
 
           <motion.div
@@ -48,16 +47,10 @@ export default function Hero() {
             className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-8 gap-y-2"
           >
             <a
-              href="#free-tools"
+              href="#lets-talk"
               className="inline-flex justify-center items-center whitespace-nowrap min-h-[52px] bg-[#1a1a1a] text-white px-9 py-4 font-sans text-[14px] font-bold uppercase tracking-[0.16em] hover:bg-[#d4302a] transition-colors"
             >
-              Start with a free quiz
-            </a>
-            <a
-              href="#lets-talk"
-              className="inline-flex items-center whitespace-nowrap min-h-[48px] py-3 font-sans text-[14px] font-bold uppercase tracking-[0.16em] text-[#1a1a1a] underline decoration-[#e0ddd5] decoration-2 underline-offset-[6px] hover:decoration-[#d4302a] transition-colors"
-            >
-              Or let&apos;s talk first →
+              Let&apos;s talk →
             </a>
           </motion.div>
         </div>

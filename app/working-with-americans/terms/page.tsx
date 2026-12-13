@@ -29,7 +29,7 @@ const sections: { title: string; body: React.ReactNode[] }[] = [
   {
     title: "The course",
     body: [
-      `Your First Years Working with Americans is a 4-week online course, ${c.datesText}, run by Biljana Tasetovikj (Invisible Rules). It is a small group of up to 15 people.`,
+      `Your First Years Working with Americans is a 4-week online course, ${c.datesText.toLowerCase()}, run by Biljana Tasetovikj (Invisible Rules). It is a small group of up to 15 people.`,
       "Each week has an email and video on Monday, a live one-hour session on Thursday, open hours on Friday, and a small daily task. The live sessions are held online.",
     ],
   },

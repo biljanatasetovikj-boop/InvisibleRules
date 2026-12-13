@@ -10,7 +10,7 @@ export default function About() {
             I&apos;m Biljana.
           </h2>
           <p className="font-serif italic text-[#d4302a] text-[22px] mb-12">
-            Career specialist for non-Western professionals.
+            Intercultural consultant &amp; educator
           </p>
         </FadeIn>
 
@@ -51,12 +51,14 @@ export default function About() {
                   especially if you work in a Western-led workplace.
                 </p>
                 <p>
-                  I like mornings with my son, freedom, learning about new
-                  cultures, and following whatever seems interesting now
-                  instead of postponing it until I have time. I dislike
-                  scheduled meetings where I&apos;m only there to nod, posts
-                  that make a topic much more complicated than it is, and AI
-                  trainings that promise more than they deliver.
+                  Personally, I love living in a small town by the lake
+                  instead of in a big city. A small place gives me space to
+                  think clearly, cook every day, run, talk with my
+                  neighbours, see my friends every week, take walks with my
+                  kid as often as we like and build my own business with
+                  less people telling me what success should look like. I
+                  also love learning languages, so currently I have fun
+                  learning Korean!
                 </p>
               </div>
 
