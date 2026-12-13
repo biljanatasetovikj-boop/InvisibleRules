@@ -21,7 +21,7 @@ function confirmationEmail(name: string) {
   return [
     `Hi ${firstNameOf(name)},`,
     "",
-    `Thank you for registering for ${WWA.course.title}. We start on ${WWA.course.startText}.`,
+    `Thank you for registering for ${WWA.course.title}.`,
     "",
     `Your price: ${priceText}`,
     "",
@@ -42,7 +42,7 @@ function CourseForm() {
     (data) => {
       const name = String(data.get("name")).trim();
       return {
-        "Registration type": `Course: ${WWA.course.title} (starts ${WWA.course.startText})`,
+        "Registration type": `Course: ${WWA.course.title}`,
         "Price shown at registration": priceText,
         "First name": name,
         email: String(data.get("email")).trim(),

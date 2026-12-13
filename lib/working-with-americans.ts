@@ -64,7 +64,6 @@ export const WWA = {
 
   course: {
     title: "Working with Americans: A 4-Week Starter Course",
-    startText: "30 November",
     datesText: "Coming up in 2027",
     price: 249,
     // What the course will cost when it runs again in the spring.

@@ -24,7 +24,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-14 lg:gap-16 items-center">
           <div>
             <p className="font-ui text-[13px] font-semibold uppercase tracking-[0.14em] text-wip-blue">
-              4-week starter course · starts {WWA.course.startText} · online
+              4-week starter course · online
             </p>
 
             <h1 className="mt-6 font-editor font-medium text-wip-ink text-[clamp(46px,6vw,84px)] leading-[0.98] tracking-[-0.03em]">

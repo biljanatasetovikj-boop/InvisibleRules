@@ -1,4 +1,3 @@
-import { WWA } from "@/lib/working-with-americans";
 import "./posters.css";
 import { Waves } from "./Backgrounds";
 
@@ -45,8 +44,7 @@ function WeekByWeek() {
       <Waves id="wwa-w2" className="absolute hidden lg:block right-[3%] bottom-10 w-[300px]" />
       <div className="wbw__inner">
         <p className="wbw__kicker">
-          <b>05</b> The course <span className="wbw__date">Starts {WWA.course.startText}</span>
-        </p>
+          <b>05</b> The course        </p>
 
         <div className="wbw__head">
           <h2 className="wbw__title" id="wbw-title">

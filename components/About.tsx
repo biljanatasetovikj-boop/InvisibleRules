@@ -51,6 +51,12 @@ export default function About() {
                   especially if you work in a Western-led workplace.
                 </p>
                 <p>
+                  Early in my career, I taught Macedonian to Peace Corps
+                  volunteers and saw that newcomers need more than the
+                  language. They also need to understand the culture around
+                  it.
+                </p>
+                <p>
                   Personally, I love living in a small town by the lake
                   instead of in a big city. A small place gives me space to
                   think clearly, cook every day, run, talk with my

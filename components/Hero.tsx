@@ -75,7 +75,7 @@ export default function Hero() {
           </div>
           <div className="px-6 py-7 sm:px-8 sm:py-8">
             <p className="font-body text-[16px] text-[#3a3a3a]">
-              New course, online. Starts {WWA.course.startText}.
+              New course, online.
             </p>
             <h2 className="mt-2 font-serif font-black text-[#1a1a1a] text-[clamp(28px,3vw,38px)] leading-[1.08] tracking-[-0.02em]">
               Working with Americans

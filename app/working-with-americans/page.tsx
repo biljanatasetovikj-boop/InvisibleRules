@@ -9,7 +9,6 @@ import Change from "@/components/working-with-americans/Change";
 import Course from "@/components/working-with-americans/Course";
 import Register from "@/components/working-with-americans/Register";
 import AboutShort from "@/components/working-with-americans/AboutShort";
-import Webinar from "@/components/working-with-americans/Webinar";
 
 // Loaded on this page only. Newsreader stands in for Editor (a paid font);
 // swap it here if Editor is ever licensed.
@@ -28,7 +27,7 @@ const ui = Instrument_Sans({
 
 const title = "Your First Years Working with Americans – 4-week starter course | Invisible Rules";
 const description =
-  "Your First Years Working with Americans: a 4-week starter course from 30 November, in a small group, online.";
+  "Your First Years Working with Americans: a 4-week starter course, in a small group, online.";
 
 export const metadata: Metadata = {
   title,
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
         url: "/working-with-americans/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Your First Years Working with Americans. A 4-week starter course, starts 30 November, online.",
+        alt: "Your First Years Working with Americans. A 4-week starter course, online.",
       },
     ],
   },
@@ -73,7 +72,6 @@ export default function WorkingWithAmericansPage() {
           <Course />
           <Register />
           <AboutShort />
-          <Webinar />
         </main>
         <Footer />
       </div>
